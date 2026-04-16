@@ -1,0 +1,261 @@
+/* =====================================================
+   ⭐ THIS IS YOUR MAIN EDIT FILE
+   Add new projects here — they will AUTOMATICALLY appear:
+   ✅ On the Home page (projects grid section)
+   ✅ On the Projects catalog page
+   ✅ As their own route at /proyectos/:id
+   ===================================================== */
+
+/* ⚠️ NOTE FOR FUTURE PROJECTS:
+   Available categories: "ETL Pipelines" | "Data Modeling" | "Visualization" | "Data Analytics"
+   "Machine Learning" is no longer a valid category — use "Data Analytics" instead
+*/
+
+export const PROJECTS_DATA = [
+  {
+    id: "indigo-pipeline",
+    title: "The Indigo Pipeline",
+    subtitle: "Real-time financial telemetry automation",
+    category: "ETL Pipelines",
+    date: "Q4 2023",
+    featured: true,
+    gradientFrom: "#000080",
+    gradientTo: "#3239a3",
+    description:
+      "End-to-end pipeline orchestrating financial data ingestion from multiple REST APIs, transforming raw events through a medallion architecture, and landing clean tables in a warehouse for downstream analytics. Built for resilience with automatic retries, dead-letter queues, and comprehensive observability.",
+    techStack: ["Python", "Apache Airflow", "PostgreSQL", "AWS S3"],
+    achievements: [
+      "Reduced pipeline latency by 40%",
+      "Processed 2.4M daily records with 99.9% uptime",
+      "Cut infrastructure costs by 18% through resource optimization",
+    ],
+
+    /* -------------------------------------------------
+       KPI CARDS — edit values and deltas here
+       delta: string like "+12%" or "-3%"
+       deltaUp: true = green arrow up, false = red arrow down
+    ------------------------------------------------- */
+    kpis: [
+      { label: "Records/Day", value: "2.4M", delta: "+12%", deltaUp: true },
+      { label: "Uptime", value: "99.9%", delta: "+0.3%", deltaUp: true },
+      { label: "Latency (avg)", value: "142ms", delta: "-40%", deltaUp: true },
+      { label: "Cost/Month", value: "$320", delta: "-18%", deltaUp: true },
+    ],
+
+    /* -------------------------------------------------
+       CHARTS — each object renders one chart in the dashboard
+       type: "LineChart" | "BarChart" | "AreaChart" | "PieChart"
+       color: hex color for the chart line/bars/fill
+       data: array of objects — keys must match dataKey and nameKey
+    ------------------------------------------------- */
+    charts: [
+      {
+        type: "AreaChart",
+        title: "Daily Records Processed",
+        nameKey: "day",
+        dataKey: "records",
+        color: "#000080",
+        data: [
+          { day: "Mon", records: 2100000 },
+          { day: "Tue", records: 2300000 },
+          { day: "Wed", records: 2400000 },
+          { day: "Thu", records: 2250000 },
+          { day: "Fri", records: 2500000 },
+          { day: "Sat", records: 1800000 },
+          { day: "Sun", records: 1600000 },
+          // ⭐ ADD MORE DATA POINTS HERE — same structure { day: "...", records: number }
+        ],
+      },
+      {
+        type: "BarChart",
+        title: "Pipeline Runs by Status",
+        nameKey: "status",
+        dataKey: "count",
+        color: "#56642b",
+        data: [
+          { status: "Success", count: 312 },
+          { status: "Retry", count: 18 },
+          { status: "Failed", count: 3 },
+        ],
+      },
+      // ⭐ ADD MORE CHARTS HERE — copy the object above and change type/title/data
+    ],
+  },
+  {
+    id: "churn-model",
+    title: "Churn Prediction Model",
+    subtitle: "ML-driven customer retention scoring",
+    category: "Data Analytics",
+    date: "Q1 2024",
+    featured: true,
+    gradientFrom: "#56642b",
+    gradientTo: "#7a8c3e",
+    description:
+      "Gradient-boosted classification model predicting customer churn probability. Feature engineering from transactional, behavioral and support ticket data. Deployed as a REST API with real-time scoring and batch prediction capabilities.",
+    techStack: ["Python", "scikit-learn", "XGBoost", "FastAPI", "Docker"],
+    achievements: [
+      "Achieved 0.91 AUC-ROC on holdout set",
+      "Identified top 5 churn drivers for product team",
+      "Reduced monthly churn rate by 8% via targeted campaigns",
+    ],
+    kpis: [
+      { label: "AUC-ROC", value: "0.91", delta: "+0.06", deltaUp: true },
+      { label: "Precision", value: "87%", delta: "+4%", deltaUp: true },
+      { label: "Churn Reduction", value: "8%", delta: "-8%", deltaUp: true },
+      { label: "Inference Time", value: "12ms", delta: "-60%", deltaUp: true },
+    ],
+    charts: [
+      {
+        type: "LineChart",
+        title: "Model Performance Over Iterations",
+        nameKey: "iteration",
+        dataKey: "auc",
+        color: "#56642b",
+        data: [
+          { iteration: "v1", auc: 0.78 },
+          { iteration: "v2", auc: 0.82 },
+          { iteration: "v3", auc: 0.85 },
+          { iteration: "v4", auc: 0.88 },
+          { iteration: "v5", auc: 0.91 },
+        ],
+      },
+      {
+        type: "PieChart",
+        title: "Feature Importance Distribution",
+        nameKey: "feature",
+        dataKey: "importance",
+        color: "#56642b",
+        data: [
+          { feature: "Recency", importance: 28 },
+          { feature: "Frequency", importance: 22 },
+          { feature: "Monetary", importance: 18 },
+          { feature: "Support Tickets", importance: 17 },
+          { feature: "Tenure", importance: 15 },
+        ],
+      },
+    ],
+  },
+  {
+    id: "exec-dashboard",
+    title: "Executive Sales Dashboard",
+    subtitle: "Real-time KPI monitoring for C-suite",
+    category: "Visualization",
+    date: "Q2 2024",
+    featured: true,
+    gradientFrom: "#3239a3",
+    gradientTo: "#bfc2ff",
+    description:
+      "Interactive Tableau dashboard consolidating sales, marketing and operations metrics into a single executive view. Automated data refresh from Snowflake warehouse with row-level security for regional managers.",
+    techStack: ["Tableau", "Snowflake", "dbt", "SQL"],
+    achievements: [
+      "Replaced 12 manual Excel reports with one live dashboard",
+      "Cut weekly reporting time from 8 hours to zero",
+      "Adopted by 45+ stakeholders across 4 departments",
+    ],
+    kpis: [
+      { label: "Reports Replaced", value: "12", delta: "-100%", deltaUp: true },
+      { label: "Time Saved/Week", value: "8h", delta: "+8h", deltaUp: true },
+      { label: "Active Users", value: "45+", delta: "+120%", deltaUp: true },
+      { label: "Data Freshness", value: "15min", delta: "-85%", deltaUp: true },
+    ],
+    charts: [
+      {
+        type: "BarChart",
+        title: "Monthly Revenue by Region",
+        nameKey: "region",
+        dataKey: "revenue",
+        color: "#3239a3",
+        data: [
+          { region: "AMBA", revenue: 4200000 },
+          { region: "Centro", revenue: 2800000 },
+          { region: "NOA", revenue: 1500000 },
+          { region: "Patagonia", revenue: 1100000 },
+        ],
+      },
+      {
+        type: "AreaChart",
+        title: "Dashboard Load Time (ms)",
+        nameKey: "week",
+        dataKey: "ms",
+        color: "#000080",
+        data: [
+          { week: "W1", ms: 3200 },
+          { week: "W2", ms: 2800 },
+          { week: "W3", ms: 1900 },
+          { week: "W4", ms: 1200 },
+          { week: "W5", ms: 800 },
+        ],
+      },
+    ],
+  },
+  // =====================================================
+  // ⭐ ADD NEW PROJECTS BELOW — copy the entire object above
+  // and change the id, title, data, charts, etc.
+  // The new project will automatically appear everywhere.
+  // =====================================================
+];
+
+/* -------------------------------------------------
+   PERSONAL INFO — edit your details here
+------------------------------------------------- */
+export const PERSONAL_INFO = {
+  name: "",
+  role: "Data Engineer & Analyst",
+  location: "Argentina",
+  bio: "Hybrid Data Engineer & Analyst. I design robust pipelines and weave complex datasets into high-impact visual stories.",
+  longBio:
+    "With a passion for turning messy data into clean, actionable intelligence, I specialize in building end-to-end data solutions — from ingestion pipelines and warehouse modeling to machine learning and executive dashboards. I believe great data work is invisible: when the pipeline never breaks, the model quietly improves, and the dashboard answers the question before it's asked.",
+  avatar: null,
+  linkedin: "https://www.linkedin.com/in/oyarzunlautaro/",
+  github: "https://github.com/oyar23",
+  email: "devlautarooyarzun@gmail.com",
+};
+
+/* -------------------------------------------------
+   SKILLS — add/remove skills here
+   icon: Material Symbols Outlined icon name
+------------------------------------------------- */
+export const SKILLS_DATA = [
+  { name: "Python", icon: "code_blocks", category: "Languages" },
+  { name: "SQL", icon: "database", category: "Languages" },
+  { name: "Apache Airflow", icon: "account_tree", category: "Orchestration" },
+  { name: "Excel", icon: "table", category: "Tools" },
+  { name: "GCP", icon: "cloud", category: "Cloud" },
+  { name: "Tableau", icon: "bar_chart", category: "Visualization" },
+  { name: "Power BI", icon: "monitoring", category: "Visualization" },
+];
+
+/* -------------------------------------------------
+   EXPERIENCE — add/remove timeline entries here
+   current: true = shows "Present" label
+------------------------------------------------- */
+export const EXPERIENCE_DATA = [
+  {
+    role: "Senior Data Engineer",
+    company: "Empresa XYZ",
+    period: "2022 – Present",
+    current: true,
+    description:
+      "Leading the data platform team, designing and maintaining the company's core data infrastructure. Responsible for pipeline orchestration, warehouse modeling, and cross-team data governance.",
+    tags: ["Python", "dbt", "Snowflake", "Airflow"],
+  },
+  {
+    role: "Data Analyst",
+    company: "Startup ABC",
+    period: "2020 – 2022",
+    current: false,
+    description:
+      "Built the analytics foundation from scratch — dashboards, KPI definitions, and self-serve reporting tools for product and marketing teams.",
+    tags: ["SQL", "Tableau", "Python", "BigQuery"],
+  },
+  {
+    role: "Junior Data Analyst",
+    company: "Consultora DEF",
+    period: "2018 – 2020",
+    current: false,
+    description:
+      "Delivered data-driven insights for clients across retail and finance. Automated recurring reports and built predictive models for customer segmentation.",
+    tags: ["Excel", "SQL", "Power BI", "R"],
+  },
+  // ⭐ ADD MORE ENTRIES HERE — they render chronologically
+];

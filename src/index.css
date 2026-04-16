@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   LIGHT MODE (default)
+   ===================================================== */
+:root {
+  --primary: #00003c;
+  --primary-container: #000080;
+  --secondary: #56642b;
+  --background: #fff8ef;
+  --surface-container-low: #fbf3e4;
+  --surface-container: #f5edde;
+  --surface-container-high: #efe7d9;
+  --surface-container-highest: #e9e2d3;
+  --on-surface: #1e1b13;
+  --on-surface-variant: #464653;
+  --secondary-container: #d6e7a1;
+  --on-secondary-container: #5a682f;
+  --outline-variant: #c6c5d5;
+}
+
+/* =====================================================
+   DARK MODE — activated by class="dark" on <html>
+   ===================================================== */
+.dark {
+  --primary: #bfc2ff;
+  --primary-container: #3239a3;
+  --secondary: #bdce89;
+  --background: #1a1814;
+  --surface-container-low: #1e1c17;
+  --surface-container: #242118;
+  --surface-container-high: #2e2b21;
+  --surface-container-highest: #39352a;
+  --on-surface: #e8e1d2;
+  --on-surface-variant: #c8c6b5;
+  --secondary-container: #3e4c16;
+  --on-secondary-container: #bdce89;
+  --outline-variant: #47463a;
+}
+
+/* =====================================================
+   BASE STYLES
+   ===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: var(--background);
+  color: var(--on-surface);
+  background-image: radial-gradient(var(--outline-variant) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =====================================================
+   ANIMATION KEYFRAMES
+   ===================================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* =====================================================
+   CORNER STITCH MOTIF
+   ===================================================== */
+.corner-stitch {
+  position: relative;
+}
+
+.corner-stitch::before,
+.corner-stitch::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--outline-variant);
+  border-style: dashed;
+  pointer-events: none;
+}
+
+.corner-stitch::before {
+  top: 6px;
+  left: 6px;
+  border-width: 1px 0 0 1px;
+}
+
+.corner-stitch::after {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 1px 1px 0;
+}
+
+/* =====================================================
+   STITCHED INNER BORDER (for image containers)
+   ===================================================== */
+.stitched-inner {
+  position: relative;
+}
+
+.stitched-inner > .stitch-overlay {
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed var(--outline-variant);
+  opacity: 0.4;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* =====================================================
+   SCROLLBAR STYLING
+   ===================================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-container-low);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: 3px;
+}
+
+/* =====================================================
+   UTILITY CLASSES
+   ===================================================== */
+.section-label {
+  font-family: "DM Mono", monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--secondary);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
