@@ -193,6 +193,145 @@ export const PROJECTS_DATA = [
   // and change the id, title, data, charts, etc.
   // The new project will automatically appear everywhere.
   // =====================================================
+
+  // NEWS:
+  {
+    id: "flux-studio",
+    title: "Flux Studio",
+    subtitle: "Agencia de Diseño y Desarrollo Web",
+    category: "Web Development", 
+    date: "2023 - 2024",
+    featured: true,
+    image: "/flux-studio-preview.png", // Reemplaza con la ruta real de tu imagen
+    liveUrl: "https://flux-studio-omega.vercel.app/",
+    githubUrl: "https://github.com/oyar23/flux-studio",
+    gradientFrom: "#0f172a", 
+    gradientTo: "#334155",
+    description:
+      "Desarrollo de una landing page y plataforma web para Flux Studio, enfocada en una experiencia de usuario fluida, animaciones modernas y optimización extrema de rendimiento (SEO y tiempos de carga).",
+    techStack: ["React", "Vercel", "CSS/Tailwind", "Web Design"],
+    achievements: [
+      "Puntuación perfecta de 100 en Google Lighthouse (Performance & Best Practices).",
+      "Diseño responsive adaptado a múltiples resoluciones de pantalla.",
+      "Despliegue continuo (CI/CD) integrado con GitHub y Vercel."
+    ],
+    kpis: [
+      { label: "Lighthouse Score", value: "100", delta: "+15%", deltaUp: true },
+      { label: "Load Time", value: "0.8s", delta: "-40%", deltaUp: true },
+      { label: "Responsive", value: "100%", delta: "Mobile First", deltaUp: true }
+    ],
+    charts: [
+      {
+        type: "BarChart",
+        title: "Tráfico Web por Dispositivo",
+        nameKey: "dispositivo",
+        dataKey: "usuarios",
+        color: "#64748b",
+        data: [
+          { dispositivo: "Móvil", usuarios: 65 },
+          { dispositivo: "Desktop", usuarios: 30 },
+          { dispositivo: "Tablet", usuarios: 5 }
+        ],
+      }
+    ]
+  },
+  {
+    id: "nucleo-contable",
+    title: "Núcleo Contable",
+    subtitle: "Plataforma de gestión financiera",
+    category: "Web Development",
+    date: "2024",
+    featured: false, // Puedes ponerlo en true si quieres que salga en el Home
+    image: "/nucleo-contable-preview.png", // Reemplaza con la ruta de tu imagen
+    liveUrl: "https://nucleo-contable.vercel.app/",
+    githubUrl: "https://github.com/oyar23/Nucleo-contable",
+    gradientFrom: "#064e3b", // Tonos verdes (financieros)
+    gradientTo: "#10b981",
+    description:
+      "Aplicación web diseñada para simplificar y digitalizar la gestión contable. Interfaz intuitiva enfocada en la visualización rápida de estados financieros, facturación y control de ingresos/egresos.",
+    techStack: ["React", "JavaScript", "Vercel", "UI/UX"],
+    achievements: [
+      "Creación de una interfaz de usuario limpia para datos financieros densos.",
+      "Sistema de navegación optimizado para acceso rápido a herramientas contables.",
+      "Arquitectura escalable para futuras integraciones de bases de datos."
+    ],
+    kpis: [
+      { label: "Vistas Únicas", value: "3.2k", delta: "+25%", deltaUp: true },
+      { label: "Interacciones", value: "12k", delta: "+10%", deltaUp: true },
+      { label: "Tasa de Rebote", value: "22%", delta: "-5%", deltaUp: true }
+    ],
+    charts: [
+      {
+        type: "AreaChart",
+        title: "Sesiones de Usuarios Activos (Simulado)",
+        nameKey: "dia",
+        dataKey: "sesiones",
+        color: "#10b981",
+        data: [
+          { dia: "Lun", sesiones: 120 },
+          { dia: "Mar", sesiones: 150 },
+          { dia: "Mie", sesiones: 180 },
+          { dia: "Jue", sesiones: 140 },
+          { dia: "Vie", sesiones: 200 }
+        ],
+      }
+    ]
+  },
+  {
+    id: "futbol-analytics",
+    title: "Football Analytics Platform",
+    subtitle: "Extracción y visualización interactiva de datos deportivos",
+    category: "Data Web Apps", // ¡Nueva categoría para este tipo de proyectos!
+    date: "2024",
+    featured: true,
+    image: "/futbol-analytics-preview.png", // Reemplaza con la ruta de tu imagen
+    liveUrl: "https://oyar23.github.io/futbol-analytics/",
+    githubUrl: "https://github.com/oyar23/futbol-analytics",
+    gradientFrom: "#7f1d1d", // Tonos rojos/oscuros
+    gradientTo: "#dc2626",
+    description:
+      "Aplicación web 'End-to-End' de análisis deportivo. Este proyecto realiza la extracción de datos estadísticos de partidos de fútbol y los expone a través de un dashboard interactivo en el navegador. Fusiona habilidades de Data Engineering (extracción y limpieza) con Frontend Analytics.",
+    techStack: ["Web Scraping", "JavaScript", "GitHub Pages", "Data Visualization"],
+    achievements: [
+      "Automatización en la extracción de métricas clave de jugadores y equipos.",
+      "Desarrollo de una interfaz interactiva sin necesidad de herramientas BI tradicionales.",
+      "Procesamiento y limpieza de datos crudos para su renderizado en tiempo real en la web."
+    ],
+    kpis: [
+      { label: "Partidos Analizados", value: "500+", delta: "Auto", deltaUp: true },
+      { label: "Métricas/Jugador", value: "25", delta: "+5", deltaUp: true },
+      { label: "Tiempo de Respuesta", value: "<1s", delta: "-200ms", deltaUp: true }
+    ],
+    charts: [
+      {
+        type: "PieChart",
+        title: "Distribución de Goles por Zona (Ejemplo)",
+        nameKey: "zona",
+        dataKey: "goles",
+        color: "#dc2626",
+        data: [
+          { zona: "Área Chica", goles: 45 },
+          { zona: "Área Grande", goles: 35 },
+          { zona: "Fuera del Área", goles: 20 }
+        ],
+      },
+      {
+        type: "BarChart",
+        title: "Top Métricas Analizadas",
+        nameKey: "metrica",
+        dataKey: "valor",
+        color: "#7f1d1d",
+        data: [
+          { metrica: "Goles", valor: 85 },
+          { metrica: "Asistencias", valor: 60 },
+          { metrica: "Pases Clave", valor: 45 },
+          { metrica: "Recuperaciones", valor: 30 }
+        ]
+      }
+    ]
+  }
+
+
 ];
 
 /* -------------------------------------------------
