@@ -95,6 +95,40 @@ export default function ProjectDetail() {
           </div>
         </FadeInUp>
 
+        {/* ===== PROJECT LINKS ===== */}
+        {(project.liveUrl || project.githubUrl) && (
+          <FadeInUp delay={0.22}>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-white
+                             font-mono text-xs uppercase tracking-widest border border-dashed border-primary-container
+                             transition-all duration-200 hover:brightness-110 hover:scale-105"
+                >
+                  <span className="material-symbols-outlined text-sm">open_in_new</span>
+                  {t("project_live_demo")}
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-low text-on-surface
+                             font-mono text-xs uppercase tracking-widest border border-dashed border-outline-variant
+                             transition-all duration-200 hover:border-primary hover:scale-105"
+                >
+                  <span className="material-symbols-outlined text-sm">code</span>
+                  {t("project_repo")}
+                </a>
+              )}
+            </div>
+          </FadeInUp>
+        )}
+
         {/* ===== KPI CARDS ===== */}
         {project.kpis?.length > 0 && (
           <section className="mt-10">
@@ -118,6 +152,30 @@ export default function ProjectDetail() {
               ))}
             </div>
           </section>
+        )}
+        {/* GALERIA DE IMAGENES */}
+        {project.gallery?.length > 0 && (
+          <FadeInUp delay={0.25}>
+            <section className="mt-10">
+              <p className="section-label mb-4 uppercase text-sm font-bold tracking-widest text-secondary">
+                Vistas del Proyecto
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {project.gallery.map((imgUrl, index) => (
+                  <div 
+                    key={index} 
+                    className="rounded-xl overflow-hidden border border-outline-variant shadow-lg bg-surface-container-low group aspect-video w-full"
+                  >
+                    <img
+                      src={imgUrl}
+                      alt={`${project.title} - Vista ${index + 1}`}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                ))}
+              </div>
+            </section>
+          </FadeInUp>
         )}
 
         {/* ===== TECH STACK ===== */}

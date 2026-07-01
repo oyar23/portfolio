@@ -37,6 +37,8 @@ export const translations = {
     charts_section_title: "Analytics",
     prev_project: "← Previous Project",
     next_project: "Next Project →",
+    project_live_demo: "Live Demo",
+    project_repo: "Repository",
 
     // ABOUT PAGE
     about_title: "About Me",
@@ -94,6 +96,8 @@ export const translations = {
     charts_section_title: "Análisis",
     prev_project: "← Proyecto Anterior",
     next_project: "Proyecto Siguiente →",
+    project_live_demo: "Demo en Vivo",
+    project_repo: "Repositorio",
 
     // ABOUT PAGE
     about_title: "Sobre Mí",

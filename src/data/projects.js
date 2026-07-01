@@ -202,37 +202,22 @@ export const PROJECTS_DATA = [
     category: "Web Development", 
     date: "2023 - 2024",
     featured: true,
-    image: "/flux-studio-preview.png", // Reemplaza con la ruta real de tu imagen
+    image: "/flux-studio-preview.png", 
     liveUrl: "https://flux-studio-omega.vercel.app/",
     githubUrl: "https://github.com/oyar23/flux-studio",
     gradientFrom: "#0f172a", 
     gradientTo: "#334155",
-    description:
-      "Desarrollo de una landing page y plataforma web para Flux Studio, enfocada en una experiencia de usuario fluida, animaciones modernas y optimización extrema de rendimiento (SEO y tiempos de carga).",
+    description: "Desarrollo de una landing page y plataforma web para Flux Studio, enfocada en una experiencia de usuario fluida, animaciones modernas y optimización extrema de rendimiento.",
     techStack: ["React", "Vercel", "CSS/Tailwind", "Web Design"],
     achievements: [
       "Puntuación perfecta de 100 en Google Lighthouse (Performance & Best Practices).",
       "Diseño responsive adaptado a múltiples resoluciones de pantalla.",
       "Despliegue continuo (CI/CD) integrado con GitHub y Vercel."
     ],
-    kpis: [
-      { label: "Lighthouse Score", value: "100", delta: "+15%", deltaUp: true },
-      { label: "Load Time", value: "0.8s", delta: "-40%", deltaUp: true },
-      { label: "Responsive", value: "100%", delta: "Mobile First", deltaUp: true }
-    ],
-    charts: [
-      {
-        type: "BarChart",
-        title: "Tráfico Web por Dispositivo",
-        nameKey: "dispositivo",
-        dataKey: "usuarios",
-        color: "#64748b",
-        data: [
-          { dispositivo: "Móvil", usuarios: 65 },
-          { dispositivo: "Desktop", usuarios: 30 },
-          { dispositivo: "Tablet", usuarios: 5 }
-        ],
-      }
+    // Para webs ELIMINAMOS kpis y charts
+    //  AGREGAMOS la galería de fotos
+    gallery: [
+      "/images/Flux-studio-1.png"
     ]
   },
   {
@@ -328,10 +313,38 @@ export const PROJECTS_DATA = [
           { metrica: "Recuperaciones", valor: 30 }
         ]
       }
+    ],
+    gallery: [
+      "/images/futbol-analytics-1.png",
+      "/images/futbol-analytics-2.png",
+      "/images/futbol-analytics-3.png"
+    ]
+  },
+  {
+    id: "financial-etl",
+    title: "Financial ETL & Valuation Dashboard",
+    subtitle: "Pipeline de datos y dashboard interactivo de análisis fundamental",
+    category: "ETL Pipelines",
+    date: "Q2 2024",
+    featured: true,
+    gradientFrom: "#0d1b2a",
+    gradientTo: "#415a77",
+    description:
+      "Una infraestructura de datos contenerizada y plataforma web diseñada para realizar la extracción, transformación, carga (ETL) y análisis fundamental de empresas cotizadas. Permite programar la recopilación de reportes anuales/trimestrales y precios históricos de acciones desde Yahoo Finance (yfinance), almacenar y modelar los datos en PostgreSQL de manera normalizada y presentarlos en un dashboard interactivo de grado profesional (ROE/ROA, Altman Z-Score, desgloses YoY y Análisis DuPont).",
+    techStack: ["Python", "FastAPI", "PostgreSQL", "Docker", "React", "Recharts"],
+    achievements: [
+      "Diseño de un pipeline de datos contenerizado que orquesta la extracción diaria y alineación de datos financieros.",
+      "Modelado de un esquema de base de datos PostgreSQL normalizado con políticas de eliminación en cascada.",
+      "Desarrollo de una interfaz analítica profesional que separa gráficos visuales según su escala (%, ratio, absoluto $).",
+      "Integración dinámica de cálculos de Análisis DuPont y puntajes Altman Z-Score."
+    ],
+    liveUrl: "https://finance-pipeline.netlify.app/",
+    githubUrl: "https://github.com/oyar23/financial-etl",
+    gallery: [
+      "/images/financial-etl-2.png",
+      "/images/financial-etl-1.png"
     ]
   }
-
-
 ];
 
 /* -------------------------------------------------
