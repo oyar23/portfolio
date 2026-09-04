@@ -6,11 +6,11 @@ export const translations = {
     nav_about: "ABOUT ME",
     nav_contact: "CONTACT",
 
-    // HOME — FIXED in English only
-    hero_label: "PORTFOLIO — DATA ENGINEER & ANALYST",
+    // HOME — hero_title is FIXED (same in both languages, it's the brand headline)
+    hero_label: "PORTFOLIO — DATA ANALYST & BI",
     hero_title: "Building the Flow,\nCrafting the Insight.",
     hero_subtitle:
-      "Hybrid Data Engineer & Analyst. I design robust pipelines and weave complex datasets into high-impact visual stories.",
+      "Data Analyst & BI. I turn scattered data into clean models, dashboards and decisions, covering the whole path from the pipeline that prepares the data to the report someone actually uses.",
     hero_cta_projects: "VIEW PROJECTS",
     hero_cta_contact: "CONTACT",
     skills_section_title: "SKILLS",
@@ -26,6 +26,8 @@ export const translations = {
     filter_modeling: "Data Modeling",
     filter_visualization: "Visualization",
     filter_analytics: "Data Analytics",
+    filter_risk: "Risk Analytics",
+    filter_dataeng: "Data Engineering",
     project_cta: "View Project",
     complexity_label: "Complexity",
 
@@ -39,9 +41,15 @@ export const translations = {
     next_project: "Next Project →",
     project_live_demo: "Live Demo",
     project_repo: "Repository",
+    project_github_profile: "GitHub Profile",
+    key_question_title: "The Question It Answers",
+    deliverables_title: "What It Will Deliver",
 
     // ABOUT PAGE
     about_title: "About Me",
+    about_role: "Data Analyst & BI",
+    about_bio:
+      "Business-oriented data analyst. I work across the full cycle: finding out what a team actually needs to decide, building the analytical base that supports it, and delivering the dashboard or model that answers the question. I come from the technical side (Python, SQL, pipelines), but what interests me is the decision the data enables, not the infrastructure for its own sake.\n\nLately I've focused on portfolio analysis and credit risk: payment behaviour, delinquency, scoring, and the balance between growth and profitability. Before that, commercial and financial reporting for SMEs. I'm currently studying for a degree in Data Science at Universidad Siglo 21.",
     about_skills_title: "Core Skills",
     about_cv_title: "Curriculum Vitae",
     about_cv_subtitle: "Download or view my full resume",
@@ -56,6 +64,82 @@ export const translations = {
     contact_subtitle: "Let's build something together.",
     contact_email: "Email",
     contact_social_title: "Find me on",
+
+    /* -------------------------------------------------
+       PROJECT CONTENT — Risk & Data Analytics demo projects
+       These 6 projects are not built yet: no KPIs, no charts,
+       no dates. Content lives here (not in projects.js) to
+       follow the same t()-based i18n used everywhere else.
+    ------------------------------------------------- */
+    proj_credit_title: "Credit Scoring & Portfolio Segmentation",
+    proj_credit_tagline: "Behavioural scoring to decide who gets credit, and on what terms",
+    proj_credit_objective:
+      "Estimate the probability that a client falls into default over the next 6 to 12 months, and use that probability to split the portfolio into risk bands with different limit and approval policies. The project covers the full path: building the analytical base at client–operation–period level, engineering behavioural features, training and validating the model, and translating the output into a decision rule a business team can apply.",
+    proj_credit_question: "Who do I lend to, how much, and under what conditions?",
+    proj_credit_deliverables: [
+      "Analytical base at client–operation–period level, integrating origination, payments and balances",
+      "Behavioural features: payment recency and frequency, historical arrears, limit utilisation, balance trend",
+      "Default probability model with validation via KS, ROC-AUC and confusion matrix",
+      "Portfolio segmented into risk bands, with a proposed differentiated limit policy",
+    ],
+
+    proj_vintages_title: "Portfolio Monitoring: Vintages & Roll Rates",
+    proj_vintages_tagline: "Spotting portfolio deterioration before it reaches the P&L",
+    proj_vintages_objective:
+      "Detect portfolio deterioration early and separate its cause. When total delinquency rises, it can be because new origination is of worse quality or because the existing book is degrading, and an overall average hides that difference. Vintage analysis splits the two, and transition matrices show where accounts are actually moving between arrears buckets.",
+    proj_vintages_question: "Is my portfolio getting worse, and where exactly?",
+    proj_vintages_deliverables: [
+      "Vintage curves comparing origination performance month by month",
+      "Transition matrices and roll rates across arrears buckets (0–30, 31–60, 61–90, 90+)",
+      "Composition and concentration indicators by client segment, channel and region",
+      "Executive dashboard with deviation alerts against targets",
+    ],
+
+    proj_profit_title: "Risk-Adjusted Profitability & Policy Simulation",
+    proj_profit_tagline: "Turning risk into money, and policy changes into projected results",
+    proj_profit_objective:
+      "Translate risk into monetary terms. A segment with 8% delinquency can be more profitable than one with 3% if pricing compensates for it, and without this calculation that call gets made blind. The project computes expected loss by segment and builds a simulator to test how approval policy changes move volume, delinquency and result together.",
+    proj_profit_question: "What do I actually earn per segment once expected loss is deducted?",
+    proj_profit_deliverables: [
+      "Expected loss (PD × LGD × EAD) and net margin after losses, by portfolio segment",
+      "Simulator for approval cut-off changes, showing the trade-off between originated volume, projected delinquency and result",
+      "Recommendation report with quantified impact, formatted for an executive audience",
+    ],
+
+    proj_retail_title: "Multichannel Retail SME Simulation",
+    proj_retail_tagline: "A realistic messy dataset, from raw records to a financial report",
+    proj_retail_objective:
+      "Generate a realistic dataset of a multichannel retail company (physical store, marketplace, own e-commerce and social selling) over 24 months, with the imperfections of a real business: scattered sources, entry errors, inconsistent formats, and the Argentine tax context built in. On top of it, run the full cycle from raw data to decision. This dataset is also the foundation the credit and receivables projects are built on.",
+    proj_retail_question: "How do you go from scattered spreadsheets to a report a business owner can run on?",
+    proj_retail_deliverables: [
+      "Data generation in Python with a controlled catalogue of realistic errors",
+      "Cleaning, normalisation and quality control processes over fragmented sources",
+      "Power BI report: executive KPI summary, hierarchical P&L built in DAX, and 12-month liquidity and working capital view",
+      "Metrics: revenue, gross margin, EBITDA, net margin, cash flow and break-even, with year-on-year variation",
+    ],
+
+    proj_receivables_title: "Accounts Receivable & Collections",
+    proj_receivables_tagline: "Deciding who to chase first, by economic impact rather than by age of debt",
+    proj_receivables_objective:
+      "Manage the working capital locked up in clients who pay late, separating the delays that are operational noise from the ones that signal a write-off ahead. It applies credit portfolio logic to commercial credit: ageing, payment behaviour, arrears and bad debt provisioning.",
+    proj_receivables_question: "Which client do I chase first?",
+    proj_receivables_deliverables: [
+      "Accounts receivable ageing and days sales outstanding (DSO) tracking",
+      "Detection of clients with recurring late-payment patterns",
+      "Collection prioritisation ranked by economic impact",
+      "Bad debt estimate and its effect on margin and projected cash flow",
+    ],
+
+    proj_perfetl_title: "Performance ETL & Momentum Analysis",
+    proj_perfetl_tagline: "Automated ingestion and analytical tables over large historical volumes",
+    proj_perfetl_objective:
+      "Consolidate and keep updated large volumes of historical data coming from several external sources, and build analytical tables ready for downstream analysis. The focus is on the engineering side: reliable ingestion, consistency across sources, and metrics computed in SQL rather than recalculated by hand each time.",
+    proj_perfetl_question: "How do you keep a data source reliable and up to date without touching it manually?",
+    proj_perfetl_deliverables: [
+      "ETL pipelines consolidating and refreshing historical data from multiple sources",
+      "Trend, return, volatility and momentum metrics implemented in SQL",
+      "Analytical tables (daily_prices, financial_statements) ready for monitoring and dashboards",
+    ],
   },
 
   es: {
@@ -65,11 +149,11 @@ export const translations = {
     nav_about: "SOBRE MÍ",
     nav_contact: "CONTACTO",
 
-    // HOME — FIXED in English
-    hero_label: "PORTFOLIO — DATA ENGINEER & ANALYST",
+    // HOME — hero_title es FIJO (igual en los dos idiomas, es el título de marca)
+    hero_label: "PORTFOLIO — ANALISTA DE DATOS & BI",
     hero_title: "Building the Flow,\nCrafting the Insight.",
     hero_subtitle:
-      "Hybrid Data Engineer & Analyst. I design robust pipelines and weave complex datasets into high-impact visual stories.",
+      "Analista de Datos & BI. Convierto datos dispersos en modelos, tableros y decisiones, cubriendo todo el camino desde el pipeline que prepara la información hasta el reporte que alguien realmente usa.",
     hero_cta_projects: "VER PROYECTOS",
     hero_cta_contact: "CONTACTO",
     skills_section_title: "HABILIDADES",
@@ -85,6 +169,8 @@ export const translations = {
     filter_modeling: "Modelado de Datos",
     filter_visualization: "Visualización",
     filter_analytics: "Data Analytics",
+    filter_risk: "Análisis de Riesgo",
+    filter_dataeng: "Ingeniería de Datos",
     project_cta: "Ver Proyecto",
     complexity_label: "Complejidad",
 
@@ -98,9 +184,15 @@ export const translations = {
     next_project: "Proyecto Siguiente →",
     project_live_demo: "Demo en Vivo",
     project_repo: "Repositorio",
+    project_github_profile: "Perfil de GitHub",
+    key_question_title: "La Pregunta que Responde",
+    deliverables_title: "Qué Va a Entregar",
 
     // ABOUT PAGE
     about_title: "Sobre Mí",
+    about_role: "Analista de Datos & BI",
+    about_bio:
+      "Analista de datos orientado al negocio. Trabajo sobre el ciclo completo: relevar qué necesita decidir un área, construir la base analítica que lo sustenta y entregar el tablero o el modelo que responde la pregunta. Vengo del lado técnico (Python, SQL, pipelines) pero lo que me interesa es la decisión que habilita el dato, no la infraestructura por sí misma.\n\nEn el último tiempo enfoqué mi trabajo en análisis de cartera y riesgo crediticio: comportamiento de pago, mora, scoring y el equilibrio entre crecimiento y rentabilidad. Antes de eso, reporting comercial y financiero para PyMEs. Actualmente curso la Licenciatura en Ciencia de Datos en la Universidad Siglo 21.",
     about_skills_title: "Habilidades",
     about_cv_title: "Currículum Vitae",
     about_cv_subtitle: "Descargá o visualizá mi CV completo",
@@ -115,6 +207,83 @@ export const translations = {
     contact_subtitle: "Construyamos algo juntos.",
     contact_email: "Email",
     contact_social_title: "Encontrame en",
+
+    /* -------------------------------------------------
+       CONTENIDO DE PROYECTOS — proyectos demo de Riesgo y Data Analytics
+       Estos 6 proyectos todavía no están construidos: sin KPIs,
+       sin gráficos, sin fechas. El contenido vive acá (no en
+       projects.js) para seguir el mismo mecanismo de i18n con
+       t() que se usa en el resto del sitio.
+    ------------------------------------------------- */
+    proj_credit_title: "Scoring de Riesgo y Segmentación de Cartera",
+    proj_credit_tagline: "Scoring de comportamiento para decidir a quién se le presta y en qué condiciones",
+    proj_credit_objective:
+      "Estimar la probabilidad de que un cliente entre en mora en los próximos 6 a 12 meses, y usar esa probabilidad para dividir la cartera en franjas de riesgo con políticas distintas de límite y aprobación. El proyecto cubre el camino completo: construir la base analítica a nivel cliente–operación–período, generar las variables de comportamiento, entrenar y validar el modelo, y traducir la salida en una regla de decisión que un área de negocio pueda aplicar.",
+    proj_credit_question: "¿A quién le presto, cuánto, y con qué condiciones?",
+    proj_credit_deliverables: [
+      "Base analítica a nivel cliente–operación–período, integrando originación, pagos y saldos",
+      "Variables de comportamiento: recencia y frecuencia de pago, atrasos históricos, utilización del límite, evolución del saldo",
+      "Modelo de probabilidad de incumplimiento validado con KS, ROC-AUC y matriz de confusión",
+      "Cartera segmentada en franjas de riesgo, con propuesta de política diferenciada de límites",
+    ],
+
+    proj_vintages_title: "Monitoreo de Cartera: Cosechas y Roll Rates",
+    proj_vintages_tagline: "Detectar el deterioro de la cartera antes de que llegue al resultado",
+    proj_vintages_objective:
+      "Detectar el deterioro de la cartera de forma temprana y separar su causa. Cuando la mora total sube, puede ser porque la originación nueva es de peor calidad o porque la cartera existente se está degradando, y un promedio general esconde esa diferencia. El análisis de cosechas distingue ambos casos, y las matrices de transición muestran hacia dónde se mueven realmente las cuentas entre tramos de mora.",
+    proj_vintages_question: "¿Mi cartera está empeorando, y por dónde exactamente?",
+    proj_vintages_deliverables: [
+      "Curvas de cosechas que comparan el desempeño de la originación mes a mes",
+      "Matrices de transición y roll rates entre tramos de mora (0–30, 31–60, 61–90, +90)",
+      "Indicadores de composición y concentración por segmento de cliente, canal y zona",
+      "Tablero ejecutivo con alertas de desvío respecto de los objetivos",
+    ],
+
+    proj_profit_title: "Rentabilidad Ajustada por Riesgo y Simulación de Políticas",
+    proj_profit_tagline: "Traducir el riesgo a plata, y los cambios de política a resultado proyectado",
+    proj_profit_objective:
+      "Traducir el riesgo a términos monetarios. Un segmento con 8% de mora puede ser más rentable que uno con 3% si la tasa lo compensa, y sin este cálculo esa decisión se toma a ciegas. El proyecto calcula la pérdida esperada por segmento y arma un simulador para probar cómo los cambios en la política de aprobación mueven en conjunto el volumen, la mora y el resultado.",
+    proj_profit_question: "¿Cuánto gano realmente por segmento una vez descontada la pérdida esperada?",
+    proj_profit_deliverables: [
+      "Pérdida esperada (PD × LGD × EAD) y margen neto de pérdidas por segmento de cartera",
+      "Simulador de cambios en el punto de corte de aprobación, mostrando el trade-off entre volumen originado, mora proyectada y resultado",
+      "Reporte de recomendaciones con impacto cuantificado, en formato para audiencia ejecutiva",
+    ],
+
+    proj_retail_title: "Simulación de PyME Retail Multicanal",
+    proj_retail_tagline: "Un dataset realista y sucio, desde el registro crudo hasta el reporte financiero",
+    proj_retail_objective:
+      "Generar un dataset realista de una empresa de retail multicanal (local, marketplace, e-commerce propio y redes) a lo largo de 24 meses, con las imperfecciones de un negocio real: fuentes dispersas, errores de carga, formatos inconsistentes y el contexto fiscal argentino incorporado. Sobre él, recorrer el ciclo completo del dato crudo a la decisión. Este dataset es además la base sobre la que se construyen los proyectos de crédito y cobranzas.",
+    proj_retail_question: "¿Cómo se pasa de planillas dispersas a un reporte con el que se puede manejar una empresa?",
+    proj_retail_deliverables: [
+      "Generación de datos en Python con un catálogo controlado de errores realistas",
+      "Procesos de limpieza, normalización y control de calidad sobre fuentes fragmentadas",
+      "Reporte en Power BI: resumen ejecutivo de KPIs, estado de resultados jerárquico en DAX y vista de liquidez y capital de trabajo a 12 meses",
+      "Métricas: ingresos, margen bruto, EBITDA, margen neto, flujo de caja y punto de equilibrio, con variación interanual",
+    ],
+
+    proj_receivables_title: "Cuentas por Cobrar y Cobranzas",
+    proj_receivables_tagline: "Decidir a quién reclamar primero, por impacto económico y no por antigüedad de la deuda",
+    proj_receivables_objective:
+      "Gestionar el capital de trabajo inmovilizado en clientes que pagan tarde, separando los atrasos que son ruido operativo de los que anticipan un incobrable. Aplica la lógica de cartera crediticia al crédito comercial: aging, comportamiento de pago, mora y previsión de incobrables.",
+    proj_receivables_question: "¿A qué cliente le reclamo primero?",
+    proj_receivables_deliverables: [
+      "Aging de cuentas por cobrar y seguimiento de días de cobro (DSO)",
+      "Detección de clientes con patrones de atraso recurrente",
+      "Priorización de la gestión de cobranza por impacto económico",
+      "Estimación de incobrables y su efecto sobre el margen y el flujo de caja proyectado",
+    ],
+
+    proj_perfetl_title: "ETL de Performance y Análisis de Momentum",
+    proj_perfetl_tagline: "Ingesta automatizada y tablas analíticas sobre grandes volúmenes históricos",
+    proj_perfetl_objective:
+      "Consolidar y mantener actualizados grandes volúmenes de datos históricos provenientes de varias fuentes externas, y construir tablas analíticas listas para el análisis posterior. El foco está en la parte de ingeniería: ingesta confiable, consistencia entre fuentes y métricas calculadas en SQL en lugar de recalculadas a mano cada vez.",
+    proj_perfetl_question: "¿Cómo se mantiene una fuente de datos confiable y actualizada sin tocarla a mano?",
+    proj_perfetl_deliverables: [
+      "Pipelines ETL que consolidan y actualizan datos históricos desde múltiples fuentes",
+      "Métricas de tendencia, retornos, volatilidad y momentum implementadas en SQL",
+      "Tablas analíticas (daily_prices, financial_statements) listas para monitoreo y tableros",
+    ],
   },
 };
 
@@ -122,6 +291,8 @@ export const translations = {
    1. Add the key + English text under "en: {}"
    2. Add the same key + Spanish text under "es: {}"
    3. Use it in any component: const { t } = useLanguage(); then t("your_key")
+   ⭐ Values can be arrays too (e.g. bullet lists) — t() is a plain key lookup,
+      it doesn't care about the value's shape.
 */
 
 /* -------------------------------------------------
@@ -134,4 +305,6 @@ export const CATEGORY_KEYS = {
   "Data Modeling": "filter_modeling",
   "Visualization": "filter_visualization",
   "Data Analytics": "filter_analytics",
+  "Risk Analytics": "filter_risk",
+  "Data Engineering": "filter_dataeng",
 };

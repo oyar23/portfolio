@@ -8,10 +8,16 @@
 
 /* ⚠️ NOTE FOR FUTURE PROJECTS:
    Available categories: "ETL Pipelines" | "Data Modeling" | "Visualization" | "Data Analytics"
+   | "Risk Analytics" | "Data Engineering"
    "Machine Learning" is no longer a valid category — use "Data Analytics" instead
 */
 
-export const PROJECTS_DATA = [
+/* -------------------------------------------------------------------------
+   HIDDEN — template placeholder projects (fictional, fabricated KPIs/charts).
+   Kept in code for reference only, deliberately excluded from PROJECTS_DATA
+   so they don't render anywhere on the live site.
+
+export const HIDDEN_TEMPLATE_PROJECTS = [
   {
     id: "indigo-pipeline",
     title: "The Indigo Pipeline",
@@ -29,25 +35,12 @@ export const PROJECTS_DATA = [
       "Processed 2.4M daily records with 99.9% uptime",
       "Cut infrastructure costs by 18% through resource optimization",
     ],
-
-    /* -------------------------------------------------
-       KPI CARDS — edit values and deltas here
-       delta: string like "+12%" or "-3%"
-       deltaUp: true = green arrow up, false = red arrow down
-    ------------------------------------------------- */
     kpis: [
       { label: "Records/Day", value: "2.4M", delta: "+12%", deltaUp: true },
       { label: "Uptime", value: "99.9%", delta: "+0.3%", deltaUp: true },
       { label: "Latency (avg)", value: "142ms", delta: "-40%", deltaUp: true },
       { label: "Cost/Month", value: "$320", delta: "-18%", deltaUp: true },
     ],
-
-    /* -------------------------------------------------
-       CHARTS — each object renders one chart in the dashboard
-       type: "LineChart" | "BarChart" | "AreaChart" | "PieChart"
-       color: hex color for the chart line/bars/fill
-       data: array of objects — keys must match dataKey and nameKey
-    ------------------------------------------------- */
     charts: [
       {
         type: "AreaChart",
@@ -63,7 +56,6 @@ export const PROJECTS_DATA = [
           { day: "Fri", records: 2500000 },
           { day: "Sat", records: 1800000 },
           { day: "Sun", records: 1600000 },
-          // ⭐ ADD MORE DATA POINTS HERE — same structure { day: "...", records: number }
         ],
       },
       {
@@ -78,7 +70,6 @@ export const PROJECTS_DATA = [
           { status: "Failed", count: 3 },
         ],
       },
-      // ⭐ ADD MORE CHARTS HERE — copy the object above and change type/title/data
     ],
   },
   {
@@ -188,11 +179,114 @@ export const PROJECTS_DATA = [
       },
     ],
   },
+];
+------------------------------------------------------------------------- */
+
+export const PROJECTS_DATA = [
   // =====================================================
-  // ⭐ ADD NEW PROJECTS BELOW — copy the entire object above
-  // and change the id, title, data, charts, etc.
-  // The new project will automatically appear everywhere.
+  // RISK & DATA ANALYTICS — demo/concept projects.
+  // Not built yet: no kpis, no charts, no achievements, no date.
+  // Text content lives in translations.js (titleKey/taglineKey/
+  // objectiveKey/questionKey/deliverablesKey) so the language
+  // toggle covers it, same as the rest of the site.
+  // githubIsProfile: true → links to the GitHub profile, not a repo.
   // =====================================================
+  {
+    id: "credit-scoring",
+    isDemo: true,
+    category: "Risk Analytics",
+    featured: true,
+    gradientFrom: "#1b1f3b",
+    gradientTo: "#4a55c9",
+    titleKey: "proj_credit_title",
+    subtitleKey: "proj_credit_tagline",
+    objectiveKey: "proj_credit_objective",
+    questionKey: "proj_credit_question",
+    deliverablesKey: "proj_credit_deliverables",
+    techStack: ["Python (Pandas, scikit-learn)", "SQL (PostgreSQL)", "Power BI"],
+    githubUrl: "https://github.com/oyar23",
+    githubIsProfile: true,
+  },
+  {
+    id: "portfolio-vintages",
+    isDemo: true,
+    category: "Risk Analytics",
+    featured: true,
+    gradientFrom: "#2b2440",
+    gradientTo: "#56507a",
+    titleKey: "proj_vintages_title",
+    subtitleKey: "proj_vintages_tagline",
+    objectiveKey: "proj_vintages_objective",
+    questionKey: "proj_vintages_question",
+    deliverablesKey: "proj_vintages_deliverables",
+    techStack: ["SQL", "Python", "Power BI / Looker Studio"],
+    githubUrl: "https://github.com/oyar23",
+    githubIsProfile: true,
+  },
+  {
+    id: "risk-adjusted-profitability",
+    isDemo: true,
+    category: "Data Analytics",
+    featured: true,
+    gradientFrom: "#38431a",
+    gradientTo: "#6f7f3a",
+    titleKey: "proj_profit_title",
+    subtitleKey: "proj_profit_tagline",
+    objectiveKey: "proj_profit_objective",
+    questionKey: "proj_profit_question",
+    deliverablesKey: "proj_profit_deliverables",
+    techStack: ["Python", "SQL", "Google Sheets", "Power BI"],
+    githubUrl: "https://github.com/oyar23",
+    githubIsProfile: true,
+  },
+  {
+    id: "retail-sme-simulation",
+    isDemo: true,
+    category: "Data Engineering",
+    featured: true,
+    gradientFrom: "#101820",
+    gradientTo: "#2c3e50",
+    titleKey: "proj_retail_title",
+    subtitleKey: "proj_retail_tagline",
+    objectiveKey: "proj_retail_objective",
+    questionKey: "proj_retail_question",
+    deliverablesKey: "proj_retail_deliverables",
+    techStack: ["Python (Pandas)", "SQL", "Excel", "Power BI (DAX)"],
+    githubUrl: "https://github.com/oyar23",
+    githubIsProfile: true,
+  },
+  {
+    id: "accounts-receivable",
+    isDemo: true,
+    category: "Data Analytics",
+    featured: true,
+    gradientFrom: "#4a1942",
+    gradientTo: "#7a3b6d",
+    titleKey: "proj_receivables_title",
+    subtitleKey: "proj_receivables_tagline",
+    objectiveKey: "proj_receivables_objective",
+    questionKey: "proj_receivables_question",
+    deliverablesKey: "proj_receivables_deliverables",
+    techStack: ["SQL", "Python", "Power BI"],
+    githubUrl: "https://github.com/oyar23",
+    githubIsProfile: true,
+  },
+  {
+    id: "performance-etl",
+    isDemo: true,
+    category: "ETL Pipelines",
+    featured: true,
+    gradientFrom: "#0f2942",
+    gradientTo: "#1f6f78",
+    titleKey: "proj_perfetl_title",
+    subtitleKey: "proj_perfetl_tagline",
+    objectiveKey: "proj_perfetl_objective",
+    questionKey: "proj_perfetl_question",
+    deliverablesKey: "proj_perfetl_deliverables",
+    techStack: ["Python", "SQL", "SQLite", "Supabase", "yfinance", "Alpha Vantage"],
+    githubUrl: "https://github.com/oyar23",
+    githubIsProfile: true,
+  },
 
   // NEWS:
   {
@@ -349,14 +443,13 @@ export const PROJECTS_DATA = [
 
 /* -------------------------------------------------
    PERSONAL INFO — edit your details here
+   ⚠️ role + bio text live in translations.js (about_role / about_bio)
+      so they follow the language toggle like the rest of the site —
+      not here, to avoid two conflicting sources of truth.
 ------------------------------------------------- */
 export const PERSONAL_INFO = {
   name: "",
-  role: "Data Engineer & Analyst",
   location: "Argentina",
-  bio: "Hybrid Data Engineer & Analyst. I design robust pipelines and weave complex datasets into high-impact visual stories.",
-  longBio:
-    "With a passion for turning messy data into clean, actionable intelligence, I specialize in building end-to-end data solutions — from ingestion pipelines and warehouse modeling to machine learning and executive dashboards. I believe great data work is invisible: when the pipeline never breaks, the model quietly improves, and the dashboard answers the question before it's asked.",
   avatar: null,
   linkedin: "https://www.linkedin.com/in/oyarzunlautaro/",
   github: "https://github.com/oyar23",
@@ -370,11 +463,10 @@ export const PERSONAL_INFO = {
 export const SKILLS_DATA = [
   { name: "Python", icon: "code_blocks", category: "Languages" },
   { name: "SQL", icon: "database", category: "Languages" },
-  { name: "Apache Airflow", icon: "account_tree", category: "Orchestration" },
-  { name: "Excel", icon: "table", category: "Tools" },
-  { name: "GCP", icon: "cloud", category: "Cloud" },
-  { name: "Tableau", icon: "bar_chart", category: "Visualization" },
   { name: "Power BI", icon: "monitoring", category: "Visualization" },
+  { name: "Looker Studio", icon: "insights", category: "Visualization" },
+  { name: "Google Sheets", icon: "table", category: "Tools" },
+  { name: "Apache Airflow", icon: "account_tree", category: "Orchestration" },
 ];
 
 /* -------------------------------------------------

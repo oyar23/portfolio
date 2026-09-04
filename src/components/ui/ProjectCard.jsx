@@ -15,6 +15,12 @@ export default function ProjectCard({ project, variant = "catalog", index = 0 })
   const { t } = useLanguage();
   const isHome = variant === "home";
 
+  // ⭐ Demo/concept projects store their text as translation keys
+  //    (titleKey/subtitleKey) instead of plain strings, so the
+  //    language toggle covers them — see src/data/translations.js
+  const title = project.titleKey ? t(project.titleKey) : project.title;
+  const subtitle = project.subtitleKey ? t(project.subtitleKey) : project.subtitle;
+
   return (
     <FadeInUp delay={index * 0.1}>
       <Link
@@ -46,14 +52,14 @@ export default function ProjectCard({ project, variant = "catalog", index = 0 })
         <div className="p-4">
           <p className="section-label mb-1">{project.date}</p>
           <h3 className="font-headline text-xl italic text-primary mb-1 group-hover:underline">
-            {project.title}
+            {title}
           </h3>
           <p
             className={`text-sm text-on-surface-variant leading-relaxed ${
               isHome ? "" : "line-clamp-2"
             }`}
           >
-            {project.subtitle}
+            {subtitle}
           </p>
           <div className="mt-3 flex items-center gap-1 text-xs font-mono uppercase tracking-widest text-secondary">
             {t("project_cta")}

@@ -42,11 +42,13 @@ export default function About() {
             <h1 className="font-headline italic text-4xl md:text-5xl text-primary mb-1">
               {PERSONAL_INFO.name}
             </h1>
-            <p className="text-lg text-secondary font-mono">{PERSONAL_INFO.role}</p>
+            <p className="text-lg text-secondary font-mono">{t("about_role")}</p>
           </FadeInUp>
           <FadeInUp delay={0.2}>
             <div className="mt-4 pl-6 border-l-2 border-dashed border-outline-variant max-w-2xl">
-              <p className="text-on-surface-variant leading-relaxed">{PERSONAL_INFO.longBio}</p>
+              <p className="text-on-surface-variant leading-relaxed whitespace-pre-line">
+                {t("about_bio")}
+              </p>
             </div>
           </FadeInUp>
         </div>

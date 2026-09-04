@@ -40,6 +40,48 @@ export default function ProjectDetail() {
   const prevProject = projectIndex > 0 ? PROJECTS_DATA[projectIndex - 1] : null;
   const nextProject = projectIndex < PROJECTS_DATA.length - 1 ? PROJECTS_DATA[projectIndex + 1] : null;
 
+  // ⭐ Demo/concept projects store their text as translation keys
+  //    (titleKey/subtitleKey/objectiveKey/...) instead of plain strings,
+  //    so the language toggle covers them — see src/data/translations.js
+  const localizedTitle = (p) => (p?.titleKey ? t(p.titleKey) : p?.title);
+  const title = localizedTitle(project);
+  const subtitle = project.subtitleKey ? t(project.subtitleKey) : project.subtitle;
+  const description = project.objectiveKey ? t(project.objectiveKey) : project.description;
+  const githubLabel = project.githubIsProfile ? t("project_github_profile") : t("project_repo");
+
+  const linksBlock = (project.liveUrl || project.githubUrl) && (
+    <FadeInUp delay={0.22}>
+      <div className="mt-6 flex flex-wrap gap-3">
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-white
+                       font-mono text-xs uppercase tracking-widest border border-dashed border-primary-container
+                       transition-all duration-200 hover:brightness-110 hover:scale-105"
+          >
+            <span className="material-symbols-outlined text-sm">open_in_new</span>
+            {t("project_live_demo")}
+          </a>
+        )}
+        {project.githubUrl && (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-low text-on-surface
+                       font-mono text-xs uppercase tracking-widest border border-dashed border-outline-variant
+                       transition-all duration-200 hover:border-primary hover:scale-105"
+          >
+            <span className="material-symbols-outlined text-sm">code</span>
+            {githubLabel}
+          </a>
+        )}
+      </div>
+    </FadeInUp>
+  );
+
   return (
     <div className="animate-fade-in">
       {/* ===== BACK + BREADCRUMB ===== */}
@@ -54,7 +96,7 @@ export default function ProjectDetail() {
               {t("nav_projects")}
             </Link>
             <span>/</span>
-            <span className="text-primary">{project.title}</span>
+            <span className="text-primary">{title}</span>
           </div>
         </FadeInUp>
       </div>
@@ -74,58 +116,62 @@ export default function ProjectDetail() {
                 <span className="px-2 py-1 rounded text-xs font-mono uppercase tracking-widest bg-white/20 text-white backdrop-blur-sm">
                   {project.category}
                 </span>
-                <span className="px-2 py-1 rounded text-xs font-mono uppercase tracking-widest bg-white/20 text-white backdrop-blur-sm">
-                  {project.date}
-                </span>
+                {project.date && (
+                  <span className="px-2 py-1 rounded text-xs font-mono uppercase tracking-widest bg-white/20 text-white backdrop-blur-sm">
+                    {project.date}
+                  </span>
+                )}
               </div>
               <h1 className="font-headline italic text-3xl md:text-5xl text-white">
-                {project.title}
+                {title}
               </h1>
-              <p className="text-white/80 mt-1 text-sm md:text-base">{project.subtitle}</p>
+              <p className="text-white/80 mt-1 text-sm md:text-base">{subtitle}</p>
             </div>
           </div>
         </FadeInUp>
       </div>
 
       <div className="max-w-6xl mx-auto px-4">
-        {/* ===== DESCRIPTION ===== */}
+        {/* ===== DESCRIPTION / OBJECTIVE ===== */}
         <FadeInUp delay={0.2}>
           <div className="mt-8 pl-6 border-l-2 border-dashed border-outline-variant max-w-3xl">
-            <p className="text-on-surface-variant leading-relaxed">{project.description}</p>
+            <p className="text-on-surface-variant leading-relaxed">{description}</p>
           </div>
         </FadeInUp>
 
         {/* ===== PROJECT LINKS ===== */}
-        {(project.liveUrl || project.githubUrl) && (
-          <FadeInUp delay={0.22}>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-white
-                             font-mono text-xs uppercase tracking-widest border border-dashed border-primary-container
-                             transition-all duration-200 hover:brightness-110 hover:scale-105"
-                >
-                  <span className="material-symbols-outlined text-sm">open_in_new</span>
-                  {t("project_live_demo")}
-                </a>
-              )}
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-low text-on-surface
-                             font-mono text-xs uppercase tracking-widest border border-dashed border-outline-variant
-                             transition-all duration-200 hover:border-primary hover:scale-105"
-                >
-                  <span className="material-symbols-outlined text-sm">code</span>
-                  {t("project_repo")}
-                </a>
-              )}
+        {/* Demo/concept projects (isDemo) move this to the end, after the tech stack,
+            following the Objective → Question → Deliverables → Stack → GitHub order. */}
+        {!project.isDemo && linksBlock}
+
+        {/* ===== KEY QUESTION (demo/concept projects) ===== */}
+        {project.questionKey && (
+          <FadeInUp delay={0.24}>
+            <div className="mt-6 max-w-3xl rounded-lg border-2 border-dashed border-outline-variant bg-surface-low p-5 corner-stitch">
+              <p className="section-label mb-2">{t("key_question_title")}</p>
+              <p className="text-xl md:text-2xl font-headline italic text-primary">
+                {t(project.questionKey)}
+              </p>
             </div>
+          </FadeInUp>
+        )}
+
+        {/* ===== DELIVERABLES (demo/concept projects) ===== */}
+        {project.deliverablesKey && (
+          <FadeInUp delay={0.26}>
+            <section className="mt-10">
+              <p className="section-label mb-4">{t("deliverables_title")}</p>
+              <ul className="space-y-3">
+                {t(project.deliverablesKey).map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="material-symbols-outlined text-secondary text-lg mt-0.5">
+                      radio_button_unchecked
+                    </span>
+                    <span className="text-on-surface-variant">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </FadeInUp>
         )}
 
@@ -198,6 +244,9 @@ export default function ProjectDetail() {
           </FadeInUp>
         )}
 
+        {/* ===== PROJECT LINKS (demo/concept projects — shown last, after Stack) ===== */}
+        {project.isDemo && linksBlock}
+
         {/* ===== ACHIEVEMENTS ===== */}
         {project.achievements?.length > 0 && (
           <FadeInUp delay={0.4}>
@@ -225,7 +274,7 @@ export default function ProjectDetail() {
               className="flex items-center gap-2 text-sm font-mono text-on-surface-variant hover:text-primary transition-colors"
             >
               <span className="material-symbols-outlined text-sm">arrow_back</span>
-              {prevProject.title}
+              {localizedTitle(prevProject)}
             </Link>
           ) : (
             <span />
@@ -235,7 +284,7 @@ export default function ProjectDetail() {
               to={`/proyectos/${nextProject.id}`}
               className="flex items-center gap-2 text-sm font-mono text-on-surface-variant hover:text-primary transition-colors"
             >
-              {nextProject.title}
+              {localizedTitle(nextProject)}
               <span className="material-symbols-outlined text-sm">arrow_forward</span>
             </Link>
           ) : (
