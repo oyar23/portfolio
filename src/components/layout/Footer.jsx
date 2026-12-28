@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <span className="material-symbols-outlined text-primary text-2xl">query_stats</span>
-          <span className="font-headline italic text-sm text-primary">Lautaro Oyarzún<nav></nav></span>
+          <span className="font-headline italic text-sm text-primary">Lautaro Oyarzun</span>
         </div>
 
         <div className="flex items-center gap-4">

@@ -7,10 +7,9 @@ export const translations = {
     nav_contact: "CONTACT",
 
     // HOME — hero_title is FIXED (same in both languages, it's the brand headline)
-    hero_label: "PORTFOLIO — DATA ANALYST & BI",
-    hero_title: "Building the Flow,\nCrafting the Insight.",
-    hero_subtitle:
-      "Data Analyst & BI. I turn scattered data into clean models, dashboards and decisions, covering the whole path from the pipeline that prepares the data to the report someone actually uses.",
+    hero_label: "Lautaro Oyarzun   /   Buenos Aires",
+    hero_title: "Data Analyst &\nBusiness Intelligence",
+    hero_subtitle: "I like figuring out why a metric changed. I use SQL and Python to check the data and Power BI to show what happened and where to look first.",
     hero_cta_projects: "VIEW PROJECTS",
     hero_cta_contact: "CONTACT",
     skills_section_title: "SKILLS",
@@ -19,8 +18,7 @@ export const translations = {
 
     // PROJECTS PAGE
     projects_page_title: "The Project Catalog",
-    projects_page_subtitle:
-      "A curated collection of data architectures, woven with precision and technical rigor.",
+    projects_page_subtitle: "Customers, campaigns, finance and operations. Demo projects are labeled.",
     filter_all: "All",
     filter_etl: "ETL Pipelines",
     filter_modeling: "Data Modeling",
@@ -48,8 +46,7 @@ export const translations = {
     // ABOUT PAGE
     about_title: "About Me",
     about_role: "Data Analyst & BI",
-    about_bio:
-      "Business-oriented data analyst. I work across the full cycle: finding out what a team actually needs to decide, building the analytical base that supports it, and delivering the dashboard or model that answers the question. I come from the technical side (Python, SQL, pipelines), but what interests me is the decision the data enables, not the infrastructure for its own sake.\n\nLately I've focused on portfolio analysis and credit risk: payment behaviour, delinquency, scoring, and the balance between growth and profitability. Before that, commercial and financial reporting for SMEs. I'm currently studying for a degree in Data Science at Universidad Siglo 21.",
+    about_bio: "I'm Lautaro, a data analyst and developer based in Buenos Aires. As a freelancer, I build reports and automate manual work. My projects explore questions such as why customers return or how sales can grow while ad returns fall. I also taught generative AI at Universidad Nacional de Río Cuarto.",
     about_skills_title: "Core Skills",
     about_cv_title: "Curriculum Vitae",
     about_cv_subtitle: "Download or view my full resume",
@@ -140,6 +137,14 @@ export const translations = {
       "Trend, return, volatility and momentum metrics implemented in SQL",
       "Analytical tables (daily_prices, financial_statements) ready for monitoring and dashboards",
     ],
+    finance_summary: "A pipeline and interactive dashboard for comparing company fundamentals.",
+    football_summary: "How do players compare with peers in the same position?",
+    featured: "Selected projects",
+    paid_title: "Why did return on ad spend fall?",
+    paid_sub: "39 ad groups and a second study of 120,000 impressions.",
+    eco_title: "Customer retention in e-commerce",
+    eco_sub: "How many customers return the month after their first purchase?",
+    eco_desc: "I analyzed over 805,000 sales records from 5,878 customers across 41 countries. I grouped customers by first purchase month and calculated LTV and churn. Acquisition costs were simulated.",
   },
 
   es: {
@@ -150,10 +155,9 @@ export const translations = {
     nav_contact: "CONTACTO",
 
     // HOME — hero_title es FIJO (igual en los dos idiomas, es el título de marca)
-    hero_label: "PORTFOLIO — ANALISTA DE DATOS & BI",
-    hero_title: "Building the Flow,\nCrafting the Insight.",
-    hero_subtitle:
-      "Analista de Datos & BI. Convierto datos dispersos en modelos, tableros y decisiones, cubriendo todo el camino desde el pipeline que prepara la información hasta el reporte que alguien realmente usa.",
+    hero_label: "Lautaro Oyarzun   /   Buenos Aires",
+    hero_title: "Data Analyst &\nBusiness Intelligence",
+    hero_subtitle: "Me gusta entender por qué cambia un indicador. Trabajo con SQL y Python para revisar los datos y con Power BI para mostrar qué pasó y dónde conviene mirar primero.",
     hero_cta_projects: "VER PROYECTOS",
     hero_cta_contact: "CONTACTO",
     skills_section_title: "HABILIDADES",
@@ -162,8 +166,7 @@ export const translations = {
 
     // PROJECTS PAGE
     projects_page_title: "El Catálogo de Proyectos",
-    projects_page_subtitle:
-      "Una colección de arquitecturas de datos construidas con precisión y rigor técnico.",
+    projects_page_subtitle: "Análisis de clientes, campañas, finanzas y operaciones. Las demos están identificadas en cada tarjeta.",
     filter_all: "Todos",
     filter_etl: "ETL Pipelines",
     filter_modeling: "Modelado de Datos",
@@ -191,8 +194,7 @@ export const translations = {
     // ABOUT PAGE
     about_title: "Sobre Mí",
     about_role: "Analista de Datos & BI",
-    about_bio:
-      "Analista de datos orientado al negocio. Trabajo sobre el ciclo completo: relevar qué necesita decidir un área, construir la base analítica que lo sustenta y entregar el tablero o el modelo que responde la pregunta. Vengo del lado técnico (Python, SQL, pipelines) pero lo que me interesa es la decisión que habilita el dato, no la infraestructura por sí misma.\n\nEn el último tiempo enfoqué mi trabajo en análisis de cartera y riesgo crediticio: comportamiento de pago, mora, scoring y el equilibrio entre crecimiento y rentabilidad. Antes de eso, reporting comercial y financiero para PyMEs. Actualmente curso la Licenciatura en Ciencia de Datos en la Universidad Siglo 21.",
+    about_bio: "Soy Lautaro, analista de datos y programador en Buenos Aires. Como freelance, preparo reportes y automatizo tareas que antes se hacían a mano. En mis proyectos investigo preguntas concretas, desde cuántos clientes vuelven a comprar hasta por qué una campaña vende más y rinde menos.\n\nTambién dicté un curso de IA generativa en la Universidad Nacional de Río Cuarto.",
     about_skills_title: "Habilidades",
     about_cv_title: "Currículum Vitae",
     about_cv_subtitle: "Descargá o visualizá mi CV completo",
@@ -284,6 +286,14 @@ export const translations = {
       "Métricas de tendencia, retornos, volatilidad y momentum implementadas en SQL",
       "Tablas analíticas (daily_prices, financial_statements) listas para monitoreo y tableros",
     ],
+    finance_summary: "Un pipeline y un tablero para comparar indicadores financieros de empresas.",
+    football_summary: "¿Cómo se compara cada jugador con otros de su posición?",
+    featured: "Proyectos destacados",
+    paid_title: "¿Por qué cayó el retorno publicitario?",
+    paid_sub: "39 grupos de anuncios y un segundo estudio de 120.000 impresiones.",
+    eco_title: "Retención en e-commerce",
+    eco_sub: "¿Cuántos clientes vuelven al mes siguiente de su primera compra?",
+    eco_desc: "Analicé más de 805.000 registros de ventas de 5.878 clientes en 41 países. Agrupé a los clientes por mes de primera compra y calculé LTV y churn. El costo de adquisición fue simulado.",
   },
 };
 

@@ -183,6 +183,9 @@ export const HIDDEN_TEMPLATE_PROJECTS = [
 ------------------------------------------------------------------------- */
 
 export const PROJECTS_DATA = [
+  {id:"marketing-analytics", category:"Marketing Analytics", featured:true, titleKey:"paid_title", subtitleKey:"paid_sub", gradientFrom:"#0d2541",gradientTo:"#075b57"},
+  {id:"ecommerce", category:"Marketing Analytics", featured:true, titleKey:"eco_title", subtitleKey:"eco_sub", gradientFrom:"#502240",gradientTo:"#ae5941",
+   objectiveKey:"eco_desc", techStack:["SQL","Python","LTV","CAC","Cohorts"]},
   // =====================================================
   // RISK & DATA ANALYTICS — demo/concept projects.
   // Not built yet: no kpis, no charts, no achievements, no date.
@@ -195,7 +198,7 @@ export const PROJECTS_DATA = [
     id: "credit-scoring",
     isDemo: true,
     category: "Risk Analytics",
-    featured: true,
+    featured: false,
     gradientFrom: "#1b1f3b",
     gradientTo: "#4a55c9",
     titleKey: "proj_credit_title",
@@ -211,7 +214,7 @@ export const PROJECTS_DATA = [
     id: "portfolio-vintages",
     isDemo: true,
     category: "Risk Analytics",
-    featured: true,
+    featured: false,
     gradientFrom: "#2b2440",
     gradientTo: "#56507a",
     titleKey: "proj_vintages_title",
@@ -227,7 +230,7 @@ export const PROJECTS_DATA = [
     id: "risk-adjusted-profitability",
     isDemo: true,
     category: "Data Analytics",
-    featured: true,
+    featured: false,
     gradientFrom: "#38431a",
     gradientTo: "#6f7f3a",
     titleKey: "proj_profit_title",
@@ -243,7 +246,7 @@ export const PROJECTS_DATA = [
     id: "retail-sme-simulation",
     isDemo: true,
     category: "Data Engineering",
-    featured: true,
+    featured: false,
     gradientFrom: "#101820",
     gradientTo: "#2c3e50",
     titleKey: "proj_retail_title",
@@ -259,7 +262,7 @@ export const PROJECTS_DATA = [
     id: "accounts-receivable",
     isDemo: true,
     category: "Data Analytics",
-    featured: true,
+    featured: false,
     gradientFrom: "#4a1942",
     gradientTo: "#7a3b6d",
     titleKey: "proj_receivables_title",
@@ -275,7 +278,7 @@ export const PROJECTS_DATA = [
     id: "performance-etl",
     isDemo: true,
     category: "ETL Pipelines",
-    featured: true,
+    featured: false,
     gradientFrom: "#0f2942",
     gradientTo: "#1f6f78",
     titleKey: "proj_perfetl_title",
@@ -295,7 +298,7 @@ export const PROJECTS_DATA = [
     subtitle: "Agencia de Diseño y Desarrollo Web",
     category: "Web Development", 
     date: "2023 - 2024",
-    featured: true,
+    featured: false,
     image: "/flux-studio-preview.png", 
     liveUrl: "https://flux-studio-omega.vercel.app/",
     githubUrl: "https://github.com/oyar23/flux-studio",
@@ -358,6 +361,7 @@ export const PROJECTS_DATA = [
   },
   {
     id: "futbol-analytics",
+    subtitleKey: "football_summary",
     title: "Football Analytics Platform",
     subtitle: "Extracción y visualización interactiva de datos deportivos",
     category: "Data Web Apps", // ¡Nueva categoría para este tipo de proyectos!
@@ -416,6 +420,7 @@ export const PROJECTS_DATA = [
   },
   {
     id: "financial-etl",
+    subtitleKey: "finance_summary",
     title: "Financial ETL & Valuation Dashboard",
     subtitle: "Pipeline de datos y dashboard interactivo de análisis fundamental",
     category: "ETL Pipelines",
@@ -448,8 +453,8 @@ export const PROJECTS_DATA = [
       not here, to avoid two conflicting sources of truth.
 ------------------------------------------------- */
 export const PERSONAL_INFO = {
-  name: "",
-  location: "Argentina",
+  name: "Lautaro Oyarzun",
+  location: "Buenos Aires, Argentina",
   avatar: null,
   linkedin: "https://www.linkedin.com/in/oyarzunlautaro/",
   github: "https://github.com/oyar23",
@@ -461,6 +466,12 @@ export const PERSONAL_INFO = {
    icon: Material Symbols Outlined icon name
 ------------------------------------------------- */
 export const SKILLS_DATA = [
+  {name:"Excel",icon:"table_chart",category:"BI"},
+  {name:"DAX",icon:"functions",category:"BI"},
+  {name:"Power Query",icon:"transform",category:"BI"},
+  {name:"DuckDB",icon:"storage",category:"Data"},
+  {name:"ROAS · CPC · CTR",icon:"ads_click",category:"Marketing"},
+  {name:"LTV · CAC",icon:"group",category:"Marketing"},
   { name: "Python", icon: "code_blocks", category: "Languages" },
   { name: "SQL", icon: "database", category: "Languages" },
   { name: "Power BI", icon: "monitoring", category: "Visualization" },
@@ -474,32 +485,7 @@ export const SKILLS_DATA = [
    current: true = shows "Present" label
 ------------------------------------------------- */
 export const EXPERIENCE_DATA = [
-  {
-    role: "Senior Data Engineer",
-    company: "Empresa XYZ",
-    period: "2022 – Present",
-    current: true,
-    description:
-      "Leading the data platform team, designing and maintaining the company's core data infrastructure. Responsible for pipeline orchestration, warehouse modeling, and cross-team data governance.",
-    tags: ["Python", "dbt", "Snowflake", "Airflow"],
-  },
-  {
-    role: "Data Analyst",
-    company: "Startup ABC",
-    period: "2020 – 2022",
-    current: false,
-    description:
-      "Built the analytics foundation from scratch — dashboards, KPI definitions, and self-serve reporting tools for product and marketing teams.",
-    tags: ["SQL", "Tableau", "Python", "BigQuery"],
-  },
-  {
-    role: "Junior Data Analyst",
-    company: "Consultora DEF",
-    period: "2018 – 2020",
-    current: false,
-    description:
-      "Delivered data-driven insights for clients across retail and finance. Automated recurring reports and built predictive models for customer segmentation.",
-    tags: ["Excel", "SQL", "Power BI", "R"],
-  },
-  // ⭐ ADD MORE ENTRIES HERE — they render chronologically
+  {period:"2026", company:"Universidad Nacional de Río Cuarto", es:"Instructor de inteligencia artificial", en:"AI instructor", detail:["Dicté un curso práctico de IA generativa con ejemplos de aplicación.","Taught a hands-on course on generative AI."]},
+  {period:"2025", company:"Freelance", current:true, es:"Analista de datos y programador", en:"Data analyst and developer", detail:["Integro fuentes, automatizo reportes y desarrollo tableros para detectar desvíos en los indicadores.","I combine data sources and automate reporting to spot changes in KPIs."]},
+  {period:"2024", company:"Outlier", current:true, es:"Evaluación de modelos de IA", en:"AI model evaluation", detail:["Reviso respuestas de modelos de IA y verifico su calidad según los criterios de cada tarea.","I evaluate AI responses against task-specific quality standards."]}
 ];

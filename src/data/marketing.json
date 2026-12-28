@@ -1,0 +1,127 @@
+{
+  "Total": [
+    {
+      "spend": 120541,
+      "revenue": 98615,
+      "clicks": 191551
+    },
+    {
+      "spend": 84225,
+      "revenue": 72116,
+      "clicks": 119034
+    },
+    {
+      "spend": 71597,
+      "revenue": 59093,
+      "clicks": 116287
+    },
+    {
+      "spend": 78256,
+      "revenue": 79303,
+      "clicks": 116711
+    },
+    {
+      "spend": 280753,
+      "revenue": 252833,
+      "clicks": 380920
+    }
+  ],
+  "Mobile": [
+    {
+      "spend": 70286,
+      "revenue": 50815,
+      "clicks": 145373
+    },
+    {
+      "spend": 42333,
+      "revenue": 35666,
+      "clicks": 84947
+    },
+    {
+      "spend": 37283,
+      "revenue": 31204,
+      "clicks": 87853
+    },
+    {
+      "spend": 42693,
+      "revenue": 46089,
+      "clicks": 88159
+    },
+    {
+      "spend": 155936,
+      "revenue": 139355,
+      "clicks": 283232
+    }
+  ],
+  "Desktop": [
+    {
+      "spend": 50255,
+      "revenue": 47800,
+      "clicks": 46178
+    },
+    {
+      "spend": 41892,
+      "revenue": 36450,
+      "clicks": 34087
+    },
+    {
+      "spend": 34314,
+      "revenue": 27889,
+      "clicks": 28434
+    },
+    {
+      "spend": 35563,
+      "revenue": 33214,
+      "clicks": 28552
+    },
+    {
+      "spend": 124817,
+      "revenue": 113478,
+      "clicks": 97688
+    }
+  ],
+  "creative": [
+    {
+      "ad_format": "Catalogue",
+      "journey_stage": "Early",
+      "impressions": 26734,
+      "conversions": 23,
+      "clicks": 420
+    },
+    {
+      "ad_format": "Native",
+      "journey_stage": "Early",
+      "impressions": 23541,
+      "conversions": 52,
+      "clicks": 920
+    },
+    {
+      "ad_format": "Catalogue",
+      "journey_stage": "Mid",
+      "impressions": 21104,
+      "conversions": 11,
+      "clicks": 326
+    },
+    {
+      "ad_format": "Native",
+      "journey_stage": "Mid",
+      "impressions": 18427,
+      "conversions": 29,
+      "clicks": 421
+    },
+    {
+      "ad_format": "Catalogue",
+      "journey_stage": "Late",
+      "impressions": 16025,
+      "conversions": 62,
+      "clicks": 531
+    },
+    {
+      "ad_format": "Native",
+      "journey_stage": "Late",
+      "impressions": 14169,
+      "conversions": 24,
+      "clicks": 317
+    }
+  ]
+}

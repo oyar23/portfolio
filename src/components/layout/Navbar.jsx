@@ -29,7 +29,7 @@ export default function Navbar({ toggleDark, isDark }) {
         {/* Logo */}
         <NavLink to="/" className="flex items-center gap-2 group">
           <span className="material-symbols-outlined text-primary text-2xl">query_stats</span>
-          <span className="font-headline italic text-lg text-primary hidden sm:inline">
+          <span className="font-headline italic text-lg text-primary inline">
             Lautaro Oyarzun
           </span>
         </NavLink>

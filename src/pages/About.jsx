@@ -1,17 +1,17 @@
 /**
  * About — About me page with skills grid and experience timeline.
  *
- * ⚠️ Edit all content in src/data/projects.js — PERSONAL_INFO, SKILLS_DATA
+ * ⚠️ Edit all content in src/data/projects.js — PERSONAL_INFO, SKILLS_DATA, EXPERIENCE_DATA
  */
 import { useMemo } from "react";
-import { PERSONAL_INFO, SKILLS_DATA } from "../data/projects";
+import { PERSONAL_INFO, SKILLS_DATA, EXPERIENCE_DATA } from "../data/projects";
 import SkillCard from "../components/ui/SkillCard";
 import FadeInUp from "../components/animations/FadeInUp";
 import { useLanguage } from "../context/LanguageContext";
 import ProfilePhoto from "../data/img/Lautaro.jpg";
 
 export default function About() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const skillsByCategory = useMemo(() => {
     const grouped = {};
     SKILLS_DATA.forEach((skill) => {
@@ -54,7 +54,14 @@ export default function About() {
         </div>
       </section>
 
-      {/* ===== SKILLS BY CATEGORY ===== */}
+      <section className="mb-12">
+        <h2 className="font-headline italic text-3xl text-primary mb-4">{language==="es"?"Experiencia profesional":"Experience"}</h2>
+        {EXPERIENCE_DATA.map(job=><article className="border-t border-outline-variant py-4 grid md:grid-cols-[180px_1fr] gap-2" key={job.company}>
+          <span className="section-label">{job.period}{job.current && (language==="es"?" – Actualidad":" – Present")}</span>
+          <div><h3 className="font-bold text-primary">{job[language]} · {job.company}</h3>
+          <p className="mt-1">{job.detail[language==="es"?0:1]}</p></div>
+        </article>)}
+      </section>
       <section className="mb-16">
         <FadeInUp>
           <p className="section-label mb-1">{t("about_title")}</p>

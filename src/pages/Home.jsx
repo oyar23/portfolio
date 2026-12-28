@@ -19,12 +19,12 @@ export default function Home() {
   return (
     <div className="animate-fade-in">
       {/* ===== HERO ===== */}
-      <section className="max-w-6xl mx-auto px-4 pt-16 pb-20 md:pt-24 md:pb-28">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
+      <section className="max-w-6xl mx-auto px-4 pt-7 pb-10 md:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-[0.88fr_1.6fr] gap-6 md:gap-10 items-center">
           {/* Photo — shows ABOVE text on mobile, RIGHT on desktop */}
           <FadeInUp delay={0.3}>
-            <div className="order-first md:order-last flex justify-center md:justify-end">
-              <div className="relative w-48 h-48 md:w-80 md:h-80 lg:w-96 lg:h-96">
+            <div className="order-first md:order-last flex justify-center md:justify-start">
+              <div className="relative w-32 h-32 md:w-60 md:h-60 lg:w-80 lg:h-80">
                 <img
                   src={ProfilePhoto}
                   alt={PERSONAL_INFO.name}
@@ -47,23 +47,23 @@ export default function Home() {
               <p className="section-label mb-4">{t("hero_label")}</p>
             </FadeInUp>
             <FadeInUp delay={0.1}>
-              <h1 className="font-headline italic text-5xl md:text-6xl lg:text-7xl text-primary leading-tight whitespace-pre-line">
+              <h1 className="font-headline italic text-[clamp(2rem,5vw,4.1rem)] text-primary leading-tight whitespace-pre-line">
                 {t("hero_title")}
               </h1>
             </FadeInUp>
             <FadeInUp delay={0.2}>
-              <div className="mt-6 pl-6 border-l-2 border-dashed border-outline-variant max-w-xl">
+              <div className="mt-4 pl-4 border-l-2 border-dashed border-outline-variant max-w-xl">
                 <p className="text-on-surface-variant leading-relaxed">
                   {t("hero_subtitle")}
                 </p>
               </div>
             </FadeInUp>
             <FadeInUp delay={0.3}>
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div className="mt-6 flex flex-wrap gap-3 items-center">
                 <Link
                   to="/proyectos"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary-container text-white
-                             font-mono text-sm uppercase tracking-widest border-2 border-dashed border-primary-container
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-primary-container text-white
+                             font-mono text-xs uppercase tracking-wide border-2 border-dashed border-primary-container
                              transition-all duration-200 hover:brightness-110 hover:scale-105"
                 >
                   <span className="material-symbols-outlined text-lg">work</span>
@@ -71,28 +71,17 @@ export default function Home() {
                 </Link>
                 <Link
                   to="/contacto"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-surface-low text-on-surface
-                             font-mono text-sm uppercase tracking-widest border-2 border-dashed border-outline-variant
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-surface-low text-on-surface
+                             font-mono text-xs uppercase tracking-wide border-2 border-dashed border-outline-variant
                              transition-all duration-200 hover:border-primary hover:scale-105"
                 >
                   <span className="material-symbols-outlined text-lg">mail</span>
                   {t("hero_cta_contact")}
                 </Link>
+                <a className="text-sm font-semibold text-primary underline underline-offset-4" href="/cv/lautaro-oyarzun-cv.pdf" download>{t("about_cv_download")} ↓</a>
               </div>
             </FadeInUp>
           </div>
-        </div>
-      </section>
-
-      {/* ===== SKILLS STRIP ===== */}
-      <section className="max-w-6xl mx-auto px-4 pb-16">
-        <FadeInUp>
-          <p className="section-label mb-4">{t("skills_section_title")}</p>
-        </FadeInUp>
-        <div className="flex gap-3 overflow-x-auto pb-3 scrollbar-thin">
-          {SKILLS_DATA.map((skill, i) => (
-            <SkillCard key={skill.name} skill={skill} index={i} />
-          ))}
         </div>
       </section>
 
@@ -101,7 +90,7 @@ export default function Home() {
         <div className="flex items-end justify-between mb-6">
           <FadeInUp>
             <p className="section-label mb-1">{t("projects_section_title")}</p>
-            <h2 className="font-headline italic text-3xl text-primary">Featured Projects</h2>
+            <h2 className="font-headline italic text-3xl text-primary">{t("featured")}</h2>
           </FadeInUp>
           <FadeInUp delay={0.1}>
             <Link
@@ -112,12 +101,24 @@ export default function Home() {
             </Link>
           </FadeInUp>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {featuredProjects.map((project, i) => (
             <ProjectCard key={project.id} project={project} variant="home" index={i} />
           ))}
         </div>
       </section>
+      {/* ===== SKILLS STRIP ===== */}
+      <section className="max-w-6xl mx-auto px-4 pb-16">
+        <FadeInUp>
+          <p className="section-label mb-4">{t("skills_section_title")}</p>
+        </FadeInUp>
+        <div className="flex flex-wrap gap-3 pb-3">
+          {SKILLS_DATA.map((skill, i) => (
+            <SkillCard key={skill.name} skill={skill} index={i} />
+          ))}
+        </div>
+      </section>
+
     </div>
   );
 }

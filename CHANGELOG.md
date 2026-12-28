@@ -1,3 +1,10 @@
+## Vista previa local de Marketing Analytics
+
+- Portada en español con cuatro proyectos destacados, CV y experiencia profesional.
+- Caso interactivo de búsqueda paga y formatos publicitarios. Los agregados de src/data/marketing.json provienen de paid_performance.csv y creative_performance.csv del pipeline local. Los archivos de public/marketing son copias para descarga.
+- E-commerce resume los datos del CV. No se publican repositorios privados.
+- Para reproducir la instalación con el lockfile actual, usar npm ci --legacy-peer-deps y npm start. Comprobar la compilación con npm run build.
+
 # Registro de Cambios (Changelog)
 
 Historial de modificaciones recientes realizadas en el portfolio.

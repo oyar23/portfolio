@@ -7,12 +7,13 @@
  * ⚠️ This card auto-renders for every project in PROJECTS_DATA — no changes needed here.
  * ⭐ Edit project data in src/data/projects.js
  */
+
 import { Link } from "react-router-dom";
 import FadeInUp from "../animations/FadeInUp";
 import { useLanguage } from "../../context/LanguageContext";
 
 export default function ProjectCard({ project, variant = "catalog", index = 0 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const isHome = variant === "home";
 
   // ⭐ Demo/concept projects store their text as translation keys
@@ -21,6 +22,12 @@ export default function ProjectCard({ project, variant = "catalog", index = 0 })
   const title = project.titleKey ? t(project.titleKey) : project.title;
   const subtitle = project.subtitleKey ? t(project.subtitleKey) : project.subtitle;
 
+  const es = language==="es";
+  const covers = {
+
+    ecommerce: ["21 %", es?"RETENCIÓN AL MES SIGUIENTE":"NEXT-MONTH RETENTION"]
+  };
+  const cover = covers[project.id];
   return (
     <FadeInUp delay={index * 0.1}>
       <Link
@@ -32,7 +39,7 @@ export default function ProjectCard({ project, variant = "catalog", index = 0 })
         {/* Gradient placeholder */}
         <div
           className="stitched-inner relative overflow-hidden"
-          style={{ height: isHome ? "200px" : "160px" }}
+          style={{ height: isHome ? "188px" : "170px" }}
         >
           <div
             className="w-full h-full"
@@ -41,9 +48,15 @@ export default function ProjectCard({ project, variant = "catalog", index = 0 })
             }}
           />
           <div className="stitch-overlay rounded-none" />
-          <div className="absolute top-3 left-3">
-            <span className="inline-block px-2 py-1 rounded text-xs font-mono uppercase tracking-widest bg-background/80 text-on-surface-variant backdrop-blur-sm">
-              {project.category}
+          {project.id==="marketing-analytics" && <img src="/marketing/powerbi-1.png" className="absolute inset-0 w-full h-full object-cover object-center" alt="" />}
+          {project.gallery?.[0] && <img src={project.gallery[0]} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top" />}
+          {cover && <div className="absolute inset-x-5 bottom-5 flex items-end justify-between text-white gap-4">
+            <div><strong className="text-4xl lg:text-5xl">{cover[0]}</strong><div className="font-mono text-xs mt-2">{cover[1]}</div></div>
+            <div className="grid grid-cols-10 gap-0.5 min-w-[78px] w-2/5" aria-hidden="true">{Array.from({length:100},(_,i)=><span key={i} className="rounded-full" style={{height:6, width:6, background:i<21?"#ffdc99":"#ffffff40"}}/>)}</div>
+          </div>}
+          <div className={project.id==="marketing-analytics"?"absolute bottom-2 right-2":"absolute top-3 left-3"}>
+            <span className="inline-block px-2 py-1 rounded text-xs font-mono uppercase tracking-widest bg-background text-on-surface-variant backdrop-blur-sm">
+              {project.isDemo && "DEMO · "}{project.category}
             </span>
           </div>
         </div>

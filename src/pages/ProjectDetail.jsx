@@ -1,3 +1,4 @@
+import Marketing from "./Marketing";
 /**
  * ProjectDetail — Individual project page with KPI dashboard.
  * Reads project id from URL params and renders the full project view.
@@ -13,11 +14,12 @@ import FadeInUp from "../components/animations/FadeInUp";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function ProjectDetail() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { id } = useParams();
   const projectIndex = PROJECTS_DATA.findIndex((p) => p.id === id);
   const project = PROJECTS_DATA[projectIndex];
 
+  if (id === "marketing-analytics") return <Marketing />;
   if (!project) {
     return (
       <div className="animate-fade-in max-w-6xl mx-auto px-4 py-20 text-center">
@@ -105,7 +107,7 @@ export default function ProjectDetail() {
       <div className="max-w-6xl mx-auto px-4 mt-6">
         <FadeInUp delay={0.1}>
           <div
-            className="rounded-xl overflow-hidden relative h-48 md:h-64 stitched-inner"
+            className="rounded-xl overflow-hidden relative min-h-80 md:min-h-64 stitched-inner"
             style={{
               background: `linear-gradient(135deg, ${project.gradientFrom}, ${project.gradientTo})`,
             }}
@@ -114,7 +116,7 @@ export default function ProjectDetail() {
             <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-8 bg-gradient-to-t from-black/40 to-transparent">
               <div className="flex flex-wrap gap-2 mb-2">
                 <span className="px-2 py-1 rounded text-xs font-mono uppercase tracking-widest bg-white/20 text-white backdrop-blur-sm">
-                  {project.category}
+                  {project.isDemo && "Demo · "}{project.category}
                 </span>
                 {project.date && (
                   <span className="px-2 py-1 rounded text-xs font-mono uppercase tracking-widest bg-white/20 text-white backdrop-blur-sm">
@@ -132,6 +134,10 @@ export default function ProjectDetail() {
       </div>
 
       <div className="max-w-6xl mx-auto px-4">
+        {id==="ecommerce" && <section className="my-8 grid gap-4 md:grid-cols-3">
+          {[language==="es"?"5.878":"5,878","41","21 %"].map((v,i)=><div key={v} className="p-6 rounded-lg bg-surface-low"><strong className="text-3xl">{v}</strong><p>{(language==="es"?["Clientes","Países","Retención media al mes siguiente"]:["Customers","Countries","Average next-month retention"])[i]}</p></div>)}
+          <p className="md:col-span-3">{language==="es"?"Agrupé las compras por cohorte. En promedio, el 21 % de los clientes volvió al mes siguiente. Propuse reforzar la comunicación poscompra.":"On average, 21% of customers returned the following month. I recommended improving follow-up messages."}</p>
+        </section>}
         {/* ===== DESCRIPTION / OBJECTIVE ===== */}
         <FadeInUp delay={0.2}>
           <div className="mt-8 pl-6 border-l-2 border-dashed border-outline-variant max-w-3xl">

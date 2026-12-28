@@ -6,7 +6,7 @@ const LanguageContext = createContext(null);
 export function LanguageProvider({ children }) {
   const [language, setLanguage] = useState(() => {
     const saved = localStorage.getItem("language");
-    return saved === "es" || saved === "en" ? saved : "en";
+    return saved === "es" || saved === "en" ? saved : "es";
   });
 
   useEffect(() => {
