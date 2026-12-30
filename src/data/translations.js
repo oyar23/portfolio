@@ -9,7 +9,7 @@ export const translations = {
     // HOME — hero_title is FIXED (same in both languages, it's the brand headline)
     hero_label: "Lautaro Oyarzun   /   Buenos Aires",
     hero_title: "Data Analyst &\nBusiness Intelligence",
-    hero_subtitle: "I like figuring out why a metric changed. I use SQL and Python to check the data and Power BI to show what happened and where to look first.",
+    hero_subtitle: "I build end-to-end data solutions, from extraction and transformation to analysis and visualization. I combine data engineering, Business Intelligence, and artificial intelligence tools to automate processes, solve problems, and deliver business value.",
     hero_cta_projects: "VIEW PROJECTS",
     hero_cta_contact: "CONTACT",
     skills_section_title: "SKILLS",
@@ -157,7 +157,7 @@ export const translations = {
     // HOME — hero_title es FIJO (igual en los dos idiomas, es el título de marca)
     hero_label: "Lautaro Oyarzun   /   Buenos Aires",
     hero_title: "Data Analyst &\nBusiness Intelligence",
-    hero_subtitle: "Me gusta entender por qué cambia un indicador. Trabajo con SQL y Python para revisar los datos y con Power BI para mostrar qué pasó y dónde conviene mirar primero.",
+    hero_subtitle: "Desarrollo soluciones de datos de punta a punta, desde la extracción y transformación hasta el análisis y la visualización. Combino herramientas de ingeniería de datos, Business Intelligence e inteligencia artificial para automatizar procesos, resolver problemas y generar valor para el negocio.",
     hero_cta_projects: "VER PROYECTOS",
     hero_cta_contact: "CONTACTO",
     skills_section_title: "HABILIDADES",
